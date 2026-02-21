@@ -2,25 +2,24 @@ name: DevOps Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
- build:
+  build: # Indented correctly under 'jobs'
     runs-on: ubuntu-latest
+    steps: # Indented correctly under 'build'
+      - name: Checkout code # Added space after the dash
+        uses: actions/checkout@v4
 
-  steps:
-    -name: Checkout code
-     uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4 # Updated to v4
+        with:
+          node-version: "18"
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '18'
+      - name: Install dependencies
+        run: npm install
 
-    - name: Install dependencies
-      run: npm install
-
-    - name: Run tests
-      run: npm test
+      - name: Run tests
+        run: npm test
